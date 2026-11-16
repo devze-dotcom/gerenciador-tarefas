@@ -9,20 +9,30 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-@Entity 
-@Table 
+@Entity
+@Table
 public class Task {
-    
-    @Id 
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @Column 
+
+    @Column
     private String tarefa;
 
-    @Column 
+    @Column
     private TaskStatus taskStatus;
 
-    @Column 
-    private LocalDateTime timeStamp;
+    @Column
+    private LocalDateTime vencimento;
+
+    @Column
+    private String descricao;
+
+    @Column
+    private Categoria categoria;
+
+    @Column
+    private Prioridade prioridade;
+
 }
