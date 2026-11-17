@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
 import com.gerenciador.backend.model.Task;
+import com.gerenciador.backend.model.TaskStatus;
 import com.gerenciador.backend.repository.TaskRepository;
 
 @Service
@@ -64,13 +65,38 @@ public class TaskService {
         Task taskAtualizada = taskRepository.save(task);
 
         return new TaskResponseDTO(
-            taskAtualizada.getId(),
-            taskAtualizada.getTarefa(),
-            taskAtualizada.getTaskStatus(),
-            taskAtualizada.getVencimento(),
-            taskAtualizada.getDescricao(),
-            taskAtualizada.getCategoria(),
-            taskAtualizada.getPrioridade()
-        );
+                taskAtualizada.getId(),
+                taskAtualizada.getTarefa(),
+                taskAtualizada.getTaskStatus(),
+                taskAtualizada.getVencimento(),
+                taskAtualizada.getDescricao(),
+                taskAtualizada.getCategoria(),
+                taskAtualizada.getPrioridade());
+    }
+
+    public TaskResponseDTO alterarStatus(Long id, TaskStatus status) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
+
+        task.setTaskStatus(status);
+        Task taskAtualizada = taskRepository.save(task);
+
+        return new TaskResponseDTO(
+                taskAtualizada.getId(),
+                taskAtualizada.getTarefa(),
+                taskAtualizada.getTaskStatus(),
+                taskAtualizada.getVencimento(),
+                taskAtualizada.getDescricao(),
+                taskAtualizada.getCategoria(),
+                taskAtualizada.getPrioridade());
+    }
+
+    public void excluirTarefa(Long id) {
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
+
+        taskRepository.delete(task);
+
     }
 }
