@@ -16,7 +16,7 @@ public record TaskRequestDTO (
     @Size(max = 150, message = "A tarefa deve ter no máximo 150 caracteres")
     String tarefa,
 
-    @Size(max = 500, message = "A descrição deve ter no máximo 500 caractéres")
+    @Size(max = 10, message = "A descrição deve ter no máximo 500 caractéres")
     String descricao,
 
     @NotNull (message = "A categoria é obrigatória")
