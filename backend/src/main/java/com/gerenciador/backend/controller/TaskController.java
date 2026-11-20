@@ -1,11 +1,10 @@
 package com.gerenciador.backend.controller;
 
-import java.util.ArrayList;
-import java.util.List;
+
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
+import com.gerenciador.backend.model.TaskStatus;
 import com.gerenciador.backend.service.TaskService;
 
 import jakarta.validation.Valid;
@@ -50,6 +50,12 @@ public class TaskController {
         return ResponseEntity.ok().body(taskService.atualizarTarefa(id, dto));
     }// U
 
+    @PutMapping("/{id}/status")
+    public ResponseEntity<TaskResponseDTO> alterarStatus(
+            @PathVariable Long id, @RequestBody TaskStatus novoStatus) {
+        return ResponseEntity.ok().body(taskService.alterarStatus(id, novoStatus));
+    }// U
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarTarefa(@PathVariable Long id) {
         taskService.excluirTarefa(id);
@@ -63,7 +69,5 @@ public class TaskController {
         }
         return ResponseEntity.noContent().build();
     } // DT
-
-
 
 }
