@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
+import com.gerenciador.backend.exception.TarefaNaoEncontradaException;
 import com.gerenciador.backend.model.Task;
 import com.gerenciador.backend.model.TaskStatus;
 import com.gerenciador.backend.repository.TaskRepository;
@@ -70,7 +71,7 @@ public class TaskService {
         public TaskResponseDTO atualizarTarefa(Long id, TaskRequestDTO dto) {
 
                 Task task = taskRepository.findById(id)
-                                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
+                                .orElseThrow(() -> new TarefaNaoEncontradaException("Tarefa não encontrada"));
 
                 task.setTarefa(dto.tarefa());
                 task.setVencimento(dto.vencimento());
@@ -93,7 +94,7 @@ public class TaskService {
         public TaskResponseDTO alterarStatus(Long id, TaskStatus status) {
 
                 Task task = taskRepository.findById(id)
-                                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
+                                .orElseThrow(() -> new TarefaNaoEncontradaException("Tarefa não encontrada"));
 
                 task.setTaskStatus(status);
                 Task taskAtualizada = taskRepository.save(task);
@@ -110,7 +111,7 @@ public class TaskService {
 
         public void excluirTarefa(Long id) {
                 Task task = taskRepository.findById(id)
-                                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
+                                .orElseThrow(() -> new TarefaNaoEncontradaException("Tarefa não encontrada"));
 
                 taskRepository.delete(task);
 

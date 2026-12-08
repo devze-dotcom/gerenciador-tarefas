@@ -1,7 +1,6 @@
 package com.gerenciador.backend.dto;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import com.gerenciador.backend.model.Categoria;
 import com.gerenciador.backend.model.Prioridade;

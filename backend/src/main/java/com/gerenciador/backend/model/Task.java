@@ -29,7 +29,8 @@ public class Task {
     @Column
     private LocalDate vencimento;
 
-    @Column
+    @Column(length = 500)
+    
     private String descricao;
 
     @Enumerated(EnumType.STRING)
