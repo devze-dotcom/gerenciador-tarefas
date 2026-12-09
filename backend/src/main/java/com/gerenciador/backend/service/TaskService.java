@@ -2,9 +2,9 @@ package com.gerenciador.backend.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
@@ -20,9 +20,13 @@ import com.gerenciador.backend.repository.specification.TaskSpecification;
 @Service
 public class TaskService {
 
-        @Autowired
-        private TaskRepository taskRepository;
+        private final TaskRepository taskRepository;
 
+        public TaskService(TaskRepository taskRepository) {
+                this.taskRepository = taskRepository;
+        }
+
+        @Transactional(readOnly = true)
         public TaskResponseDTO buscarPorId(Long id) {
 
                 Task task = taskRepository.findById(id)
@@ -38,6 +42,7 @@ public class TaskService {
                                 task.getPrioridade());
         }
 
+        @Transactional
         public TaskResponseDTO criarTarefa(TaskRequestDTO dto) {
 
                 if (taskRepository.existsByTarefaIgnoreCase(dto.tarefa())) {
@@ -64,6 +69,7 @@ public class TaskService {
                                 novTask.getPrioridade());
         }
 
+        @Transactional(readOnly = true)
         public List<TaskResponseDTO> listarTarefas() {
                 return taskRepository.findAll()
                                 .stream()
@@ -78,6 +84,7 @@ public class TaskService {
                                 .toList();
         }
 
+        @Transactional(readOnly = true)
         public List<TaskResponseDTO> listarTarefas(
                         TaskStatus status,
                         Categoria categoria,
@@ -104,6 +111,7 @@ public class TaskService {
                                 task.getPrioridade());
         }
 
+        @Transactional
         public TaskResponseDTO atualizarTarefa(Long id, TaskRequestDTO dto) {
 
                 Task task = taskRepository.findById(id)
@@ -132,6 +140,7 @@ public class TaskService {
                                 taskAtualizada.getPrioridade());
         }
 
+        @Transactional
         public TaskResponseDTO alterarStatus(Long id, TaskStatus status) {
 
                 Task task = taskRepository.findById(id)
@@ -150,6 +159,7 @@ public class TaskService {
                                 taskAtualizada.getPrioridade());
         }
 
+        @Transactional
         public void excluirTarefa(Long id) {
                 Task task = taskRepository.findById(id)
                                 .orElseThrow(() -> new TarefaNaoEncontradaException("Tarefa não encontrada"));
