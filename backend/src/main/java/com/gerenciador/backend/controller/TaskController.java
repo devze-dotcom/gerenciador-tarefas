@@ -3,6 +3,8 @@ package com.gerenciador.backend.controller;
 
 
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,10 +15,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
+import com.gerenciador.backend.model.Categoria;
+import com.gerenciador.backend.model.Prioridade;
 import com.gerenciador.backend.model.TaskStatus;
 import com.gerenciador.backend.service.TaskService;
 
@@ -37,6 +42,15 @@ public class TaskController {
     @GetMapping("/{id}") // R
     public ResponseEntity<TaskResponseDTO> obterTarefa(@PathVariable Long id) {
         return ResponseEntity.ok(taskService.buscarPorId(id));
+    }
+    
+    @GetMapping
+    public ResponseEntity<List<TaskResponseDTO>> obterTodasTarefas(
+        @RequestParam(required = false) TaskStatus status,
+        @RequestParam(required = false) Categoria categoria,
+        @RequestParam(required = false) Prioridade prioridade
+    ) {
+        return ResponseEntity.ok(taskService.listarTarefas(status, categoria, prioridade));
     }
 
     @GetMapping // RT
