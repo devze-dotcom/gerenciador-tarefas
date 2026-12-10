@@ -5,11 +5,11 @@ package com.gerenciador.backend.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gerenciador.backend.dto.TaskRequestDTO;
 import com.gerenciador.backend.dto.TaskResponseDTO;
+import com.gerenciador.backend.dto.TaskStatusUpdateDTO;
 import com.gerenciador.backend.model.Categoria;
 import com.gerenciador.backend.model.Prioridade;
 import com.gerenciador.backend.model.TaskStatus;
@@ -31,8 +32,14 @@ import jakarta.validation.Valid;
 @RequestMapping("/task")
 public class TaskController {
 
-    @Autowired
-    private TaskService taskService;
+  
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService){
+        this.taskService = taskService;
+    }
+
+
 
     @PostMapping // C
     public ResponseEntity<TaskResponseDTO> criarTarefa(@Valid @RequestBody TaskRequestDTO dto) {
@@ -53,21 +60,17 @@ public class TaskController {
         return ResponseEntity.ok(taskService.listarTarefas(status, categoria, prioridade));
     }
 
-    @GetMapping // RT
-    public ResponseEntity<?> obterTodasTarefas() {
-       return ResponseEntity.ok().body(taskService.listarTarefas());
-    }
-
     @PutMapping("/{id}")
     public ResponseEntity<TaskResponseDTO> atualizarTarefa(
             @PathVariable Long id, @Valid @RequestBody TaskRequestDTO dto) {
         return ResponseEntity.ok().body(taskService.atualizarTarefa(id, dto));
     }// U
 
-    @PutMapping("/{id}/status")
+    @PatchMapping("/{id}/status")
     public ResponseEntity<TaskResponseDTO> alterarStatus(
-            @PathVariable Long id, @RequestBody TaskStatus novoStatus) {
-        return ResponseEntity.ok().body(taskService.alterarStatus(id, novoStatus));
+            @PathVariable Long id, 
+            @Valid @RequestBody TaskStatusUpdateDTO dto) {
+        return ResponseEntity.ok().body(taskService.alterarStatus(id, dto.status()));
     }// U
 
     @DeleteMapping("/{id}")
@@ -78,9 +81,7 @@ public class TaskController {
 
     @DeleteMapping
     public ResponseEntity<?> deletarTodasTarefa() {
-        for (TaskResponseDTO dto : taskService.listarTarefas()) {
-            taskService.excluirTarefa(dto.id());
-        }
+        taskService.excluirTodasTarefas();
         return ResponseEntity.noContent().build();
     } // DT
 

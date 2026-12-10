@@ -167,4 +167,9 @@ public class TaskService {
                 taskRepository.delete(task);
 
         }
+
+        @Transactional
+        public void excluirTodasTarefas(){
+                taskRepository.deleteAll();
+        }
 }
