@@ -39,8 +39,6 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-
-
     @PostMapping // C
     public ResponseEntity<TaskResponseDTO> criarTarefa(@Valid @RequestBody TaskRequestDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskService.criarTarefa(dto));
