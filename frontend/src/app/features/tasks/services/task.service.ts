@@ -1,6 +1,8 @@
-import { Injectable } from "@angular/core";
-import { Task } from "../models/task.model";
-import { TaskStatus } from "../models/taskEnum.model";
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Task, TaskFilters, TaskRequest } from '../models/task.model';
+import { TaskStatus } from '../models/taskEnum.model';
 
 @Injectable({ providedIn: 'root' })
 
