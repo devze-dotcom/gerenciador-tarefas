@@ -5,26 +5,48 @@ import { Task, TaskFilters, TaskRequest } from '../models/task.model';
 import { TaskStatus } from '../models/taskEnum.model';
 
 @Injectable({ providedIn: 'root' })
-
 export class TaskService {
 
-    private tasks: Task[] = [];
+    private readonly http = inject(HttpClient);
+    private readonly apiUrl = 'http://localhost:8080/task';
 
-    criarTarefa(nomeTarefa: string | null): Task {
-        if (nomeTarefa === null || nomeTarefa.trim() === "") {
-            throw new Error('O nome da tarefa é obrigatório.')
+    listarTarefas(filtros?:TaskFilters): Observable<Task[]> {
+        let params = new HttpParams();
+
+        if(filtros?.status){
+            params = params.set('status', filtros.status)
         }
-        const tarefa: Task = {
-            id: crypto.randomUUID(),
-            nome: nomeTarefa,
-            dataCriacao: new Date(),
-            status: TaskStatus.PENDENTE
+
+        if(filtros?.categoria){
+            params = params.set('categoria', filtros.categoria);
         }
-        this.tasks.push(tarefa);
-        return tarefa;
+
+        if(filtros?.prioridade){
+            params = params.set('prioridade', filtros.prioridade);
+        }
+
+        return this.http.get<Task[]>(this.apiUrl, {params})
     }
 
-    obterTarefas(): Task[]{
-        return structuredClone(this.tasks);
+    buscarPorId(id: number): Observable<Task> {
+        return this.http.get<Task>(`${this.apiUrl}/${id}`);
     }
+
+    criarTarefa(payload: TaskRequest): Observable<Task> {
+        return this.http.post<Task>(this.apiUrl, payload);
+    }
+
+    atualizarTarefa(id: number, payload: TaskRequest): Observable<Task>{
+        return this.http.put<Task>(`${this.apiUrl}/${id}`, payload);
+    }
+
+    alterarStatus(id: number, status: TaskStatus): Observable<Task> {
+        return this.http.patch<Task>(`${this.apiUrl}/${id}/status`, {status});
+    }
+
+    excluirTarefa(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+
+  
 }
